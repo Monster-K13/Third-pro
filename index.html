@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHESS.AI - Story Mode</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+</head>
+<body>
+
+  <header class="topbar" id="main-header">
+    <div class="logo" onclick="showLandingView()" style="cursor: pointer;">CHESS<span>.</span>AI</div>
+    <button class="nav-btn hidden" id="nav-btn" onclick="showLandingView()">New Analysis</button>
+  </header>
+
+  <main class="app-container">
+    
+    <!-- PAGE 1: LANDING / SYNC -->
+    <section id="landing-view" class="view">
+      <div class="card hero-card" style="max-width: 600px; margin: 4rem auto; text-align: center;">
+        <h2>COMMAND CENTER</h2>
+        <p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem;">
+          Enter your Chess.com or Lichess username. We will fetch your last 10 games, analyze your mistakes with Stockfish, and build your story.
+        </p>
+        
+        <input type="text" id="username-input" class="sync-input" placeholder="chess.com/hikaru or lichess/username" style="text-align: center;">
+        
+        <button class="primary-btn" id="analyze-btn" onclick="startRealAnalysis()">RUN GAME ANALYSIS</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PUZZLE VIEW -->
+    <section id="puzzle-view" class="view hidden">
+      <div class="puzzle-layout">
+        
+        <div class="banner-container">
+          <div id="ready-banner" class="ready-banner hidden">
+            <h3 id="banner-text">Analysis Complete!</h3>
+            <div class="banner-actions">
+              <button id="next-puzzle-btn" class="next-btn hidden" onclick="nextPuzzle()">Next Puzzle</button>
+              <button id="view-analysis-btn" class="next-btn primary" onclick="showStoryView()">View Story</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-bar" id="analyzing-status">
+          <div><span class="spinner"></span> Initializing Engine...</div>
+          <span id="progress-text">0%</span>
+        </div>
+
+        <div class="card board-card">
+          <div class="puzzle-header">
+            <h2 id="puzzle-title">Loading Puzzle...</h2>
+            <span id="puzzle-elo">Rated ~1200</span>
+          </div>
+
+          <div class="board-wrapper">
+            <div class="chessboard" id="board"></div>
+          </div>
+
+          <div class="puzzle-controls">
+            <button onclick="resetPuzzle()">Reset</button>
+            <button onclick="showHint()">Hint</button>
+            <button class="primary" onclick="showSolution()">Answer</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: 3D STORY CAROUSEL -->
+    <section id="story-view" class="view hidden">
+      <div class="story-ui">
+        <div class="story-progress" id="story-progress"></div>
+        <div class="story-controls">
+          <button class="skip-btn" onclick="showLandingView()">Skip</button>
+          <button class="close-btn" onclick="showLandingView()">✕</button>
+        </div>
+      </div>
+
+      <div class="carousel-container">
+        <div class="carousel" id="carousel"></div>
+      </div>
+
+      <button class="story-next-btn" id="story-next-btn" onclick="nextSlide()">›</button>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
